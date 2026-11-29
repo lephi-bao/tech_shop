@@ -4,7 +4,7 @@ FROM tomcat:10.1-jdk17
 RUN rm -rf /usr/local/tomcat/webapps/*
 
 # Đổi tên TECHSHOP.war thành ROOT.war để chạy ở đường dẫn gốc /
-COPY dist/TECHSHOP.war /usr/local/tomcat/webapps/ROOT.war
+COPY dist/tech_shop.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
 CMD ["catalina.sh", "run"]

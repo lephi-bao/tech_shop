@@ -3,7 +3,6 @@
 <%@taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <jsp:include page="/inc/header.jsp" />
-<jsp:include page="/inc/navbar.jsp" />
 
 <main class="py-5">
     <div class="container">

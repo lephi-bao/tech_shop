@@ -20,29 +20,28 @@
                 <!-- Cột trái: Thông tin giao hàng -->
                 <div class="col-lg-7">
                     <div class="border rounded-4 p-4 bg-white">
-                        <h5 class="fw-bold text-dark mb-3">Thông tin người nhận</h5>
+                        <h5 class="fw-bold text-dark mb-3">Thông tin người nhận hàng</h5>
 
-                        <div class="mb-3">
-                            <label class="form-label small fw-semibold text-dark">Họ và tên người nhận *</label>
-                            <input type="text" name="receiverName" class="form-control rounded-3"
-                                   value="<c:out value='${sessionScope.user.name}' />" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label small fw-semibold text-dark">Số điện thoại liên hệ *</label>
-                            <input type="text" name="phone" class="form-control rounded-3"
-                                   value="<c:out value='${sessionScope.user.phone}' />" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label small fw-semibold text-dark">Địa chỉ giao hàng chi tiết *</label>
-                            <input type="text" name="address" class="form-control rounded-3"
-                                   value="<c:out value='${sessionScope.user.address}' />" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label small fw-semibold text-dark">Ghi chú đơn hàng (tùy chọn)</label>
-                            <textarea name="note" rows="2" class="form-control rounded-3" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..."></textarea>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Họ và tên người nhận *</label>
+                                <input type="text" name="receiverName" class="form-control rounded-3" required
+                                       value="<c:out value='${sessionScope.user.name}' />" placeholder="Nhập họ tên người nhận">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-dark">Số điện thoại nhận hàng *</label>
+                                <input type="tel" name="phone" class="form-control rounded-3" required pattern="^0\d{9}$"
+                                       value="<c:out value='${sessionScope.user.phone}' />" placeholder="Ví dụ: 0912345678">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold text-dark">Địa chỉ giao hàng chi tiết *</label>
+                                <input type="text" name="address" class="form-control rounded-3" required
+                                       value="<c:out value='${sessionScope.user.address}' />" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold text-dark">Ghi chú đơn hàng (tùy chọn)</label>
+                                <textarea name="note" rows="2" class="form-control rounded-3" placeholder="Ví dụ: Gọi trước khi giao..."></textarea>
+                            </div>
                         </div>
 
                         <h5 class="fw-bold text-dark mb-3">Phương thức thanh toán</h5>
@@ -51,7 +50,7 @@
                                 <input class="form-check-input m-0" type="radio" name="paymentMethod" value="QR" checked>
                                 <div>
                                     <div class="fw-semibold text-dark small">Chuyển khoản VietQR NAPAS 24/7</div>
-                                    <div class="text-muted" style="font-size: 0.78rem;">Quét mã QR ngân hàng — xác nhận thanh toán nhanh chóng</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Quét mã QR ngân hàng &mdash; xác nhận thanh toán nhanh chóng</div>
                                 </div>
                             </label>
 
@@ -71,8 +70,10 @@
                     <div class="border rounded-4 p-4 bg-light">
                         <h5 class="fw-bold text-dark mb-3">Đơn hàng (${sessionScope.cartCount} sản phẩm)</h5>
 
+                        <c:set var="calcTotal" value="0" />
                         <div class="d-flex flex-column gap-3 mb-3">
                             <c:forEach items="${sessionScope.cart}" var="item">
+                                <c:set var="calcTotal" value="${calcTotal + item.subtotal}" />
                                 <div class="d-flex justify-content-between align-items-center gap-2">
                                     <div class="small">
                                         <span class="fw-semibold text-dark"><c:out value="${item.product.name}" /></span>
@@ -93,7 +94,7 @@
                         <div class="d-flex justify-content-between align-items-baseline mb-4">
                             <span class="fw-semibold text-dark">Tổng thanh toán:</span>
                             <span class="fs-4 fw-bold text-dark">
-                                <fmt:formatNumber value="${sessionScope.cartTotal}" type="number" groupingUsed="true" /> &#8363;
+                                <fmt:formatNumber value="${not empty sessionScope.cartTotal ? sessionScope.cartTotal : calcTotal}" type="number" groupingUsed="true" /> &#8363;
                             </span>
                         </div>
 

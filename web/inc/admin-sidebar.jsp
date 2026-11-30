@@ -33,7 +33,10 @@
         </a>
     </nav>
 
-    <div class="pt-3 border-top border-secondary border-opacity-25">
+    <div class="pt-3 border-top border-secondary border-opacity-25 d-flex flex-column gap-2">
+        <a href="${pageContext.request.contextPath}/home" class="btn btn-outline-info btn-sm w-100 rounded-pill fw-semibold">
+            <i class="bi bi-shop me-1"></i> Trang chủ cửa hàng
+        </a>
         <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline-danger btn-sm w-100 rounded-pill">
             <i class="bi bi-box-arrow-left me-1"></i> Đăng xuất
         </a>
